@@ -1,0 +1,181 @@
+name: Sync AOSP upstream
+
+# 仓库模型：
+#   aosp  分支 = 纯上游快照。每个 AOSP revision 一个 commit，以上一个快照为 parent 串成链。
+#   main  分支 = 最近的 aosp 快照 + d1x 的 460xx overlay（assets/carrier_config_mccmnc_460*.xml）。
+#
+# 同步 = 取上游一个 revision 的 tree 造快照 commit → 推到 aosp → 把 aosp 的新增量 merge 进 main。
+# 因为 aosp 的父提交正是上次已经 merge 进 main 的那个快照，merge base 精确，
+# git 只应用“上游两个 revision 之间的 diff”，overlay 不受影响。
+#
+# 不要 merge 上游的 main 或分支 tip：和本仓库没有共同祖先，而且会跨版本跳。
+
+on:
+  workflow_dispatch:
+    inputs:
+      upstream_ref:
+        description: '要同步的 AOSP ref（与 d1x manifest 里该 project 的 revision 一致），如 refs/tags/android-17.0.0_r1'
+        required: false
+        default: ''
+      dry_run:
+        description: '只看上游改了什么，不改任何分支（dry run）'
+        type: boolean
+        default: false
+  # 仅当 DEFAULT_AOSP_REF 指向会移动的分支（refs/heads/...）时定时任务才有意义；
+  # 指向 tag 时它只会空跑。
+  # schedule:
+  #   - cron: '17 3 * * 1'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aosp-sync
+  cancel-in-progress: false
+
+env:
+  UPSTREAM_URL: https://android.googlesource.com/platform/packages/apps/CarrierConfig
+  AOSP_BRANCH: aosp
+  TARGET_BRANCH: main
+  # 已验证：refs/tags/android-17.0.0_r1 == c9f82c3（d1x manifest 当前 pin 的 tree）
+  # 滚动分支是 refs/heads/android17-release（现在也指向 c9f82c3）
+  DEFAULT_AOSP_REF: refs/tags/android-17.0.0_r1
+  OVERLAY_FILES: >-
+    assets/carrier_config_mccmnc_46000.xml
+    assets/carrier_config_mccmnc_46001.xml
+    assets/carrier_config_mccmnc_46003.xml
+    assets/carrier_config_mccmnc_46011.xml
+    assets/carrier_config_mccmnc_46015.xml
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (full history)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Build snapshot and merge into main
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          UP_REF_INPUT: ${{ inputs.upstream_ref }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+
+          ref="${UP_REF_INPUT:-$DEFAULT_AOSP_REF}"
+          if [ -z "$ref" ]; then
+            echo "::error::没有给 upstream_ref，且 DEFAULT_AOSP_REF 为空"
+            exit 1
+          fi
+
+          # 允许写 refs/tags/xxx、android-17.0.0_r1、或裸 SHA
+          case "$ref" in
+            refs/*) upref="$ref" ;;
+            *)      upref="refs/tags/$ref" ;;
+          esac
+
+          git config user.name  "aosp-sync[bot]"
+          git config user.email "aosp-sync@users.noreply.github.com"
+          git remote set-url origin \
+            "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+
+          echo "target branch : $TARGET_BRANCH"
+          echo "upstream ref  : $ref"
+
+          git fetch --no-tags origin \
+            "+refs/heads/${AOSP_BRANCH}:refs/remotes/origin/${AOSP_BRANCH}" || true
+          git remote add upstream "$UPSTREAM_URL" 2>/dev/null \
+            || git remote set-url upstream "$UPSTREAM_URL"
+
+          # 只要树，不要 AOSP 的历史
+          try_fetch() {
+            git fetch --no-tags --depth=1 upstream "$1" 2>/dev/null \
+              || git fetch --no-tags upstream "$1"
+          }
+
+          if ! try_fetch "$upref"; then
+            if [ "$upref" != "$ref" ] && try_fetch "$ref"; then
+              upref="$ref"
+            else
+              echo "::error::取不到上游 $ref（tag 名写错？googlesource 也不一定允许按裸 SHA fetch）"
+              exit 1
+            fi
+          fi
+
+          up_sha="$(git rev-parse FETCH_HEAD)"
+          up_tree="$(git rev-parse 'FETCH_HEAD^{tree}')"
+          echo "upstream tree : $up_tree"
+
+          prev="$(git rev-parse -q --verify "refs/remotes/origin/${AOSP_BRANCH}" || true)"
+
+          merged=false
+          if [ -n "$prev" ] \
+             && git merge-base --is-ancestor "$prev" "refs/remotes/origin/${TARGET_BRANCH}"; then
+            merged=true
+          fi
+
+          if [ "$merged" = true ] && git diff --quiet "$prev" "$up_tree"; then
+            echo "::notice::$ref ($up_sha) 与当前快照一致，已是最新"
+            exit 0
+          fi
+
+          if [ "${DRY_RUN:-false}" = "true" ]; then
+            echo "--- 上游改动预览（dry run，未改动任何分支）---"
+            if [ -n "$prev" ]; then
+              git --no-pager diff --stat "$prev" "$up_tree" || true
+            else
+              git --no-pager diff --stat \
+                "refs/remotes/origin/${TARGET_BRANCH}" "$up_tree" || true
+            fi
+            exit 0
+          fi
+
+          # 造快照：tree + 上个快照做 parent，串成链
+          msg="aosp: import $ref ($up_sha)"
+          if [ -n "$prev" ]; then
+            snap="$(git commit-tree "$up_tree" -p "$prev" -m "$msg")"
+          else
+            snap="$(git commit-tree "$up_tree" -m "$msg")"
+          fi
+          echo "snapshot      : $snap (parent: ${prev:-<none>})"
+          git push origin "${snap}:refs/heads/${AOSP_BRANCH}"
+
+          # 失败就把 aosp 收回原处：保证“aosp tip 永远已经 merge 进 main”，
+          # 否则下一次 merge 又退化成无共同祖先的合并。
+          restore_aosp() {
+            if [ -n "$prev" ]; then
+              git push -f origin "${prev}:refs/heads/${AOSP_BRANCH}"
+            else
+              git push origin ":refs/heads/${AOSP_BRANCH}"
+            fi
+          }
+
+          git checkout -B "$TARGET_BRANCH" "refs/remotes/origin/${TARGET_BRANCH}"
+
+          # 第一次没有共同祖先，需要 --allow-unrelated-histories；
+          # 之后历史已相关，该参数不起作用。
+          if ! git merge --no-edit --allow-unrelated-histories \
+                 -m "sync: AOSP $ref ($up_sha)" "$snap"; then
+            echo "::error::merge 有冲突，未推送（详见 aosp-sync.md 第 4 节）"
+            git diff --name-only --diff-filter=U || true
+            git merge --abort || true
+            restore_aosp
+            exit 1
+          fi
+
+          for f in $OVERLAY_FILES; do
+            if ! git cat-file -e "HEAD:${f}" 2>/dev/null; then
+              echo "::error::overlay 文件丢了：$f"
+              restore_aosp
+              exit 1
+            fi
+          done
+
+          echo "--- 本次 merge 相对上个 tip 的改动 ---"
+          git --no-pager diff --stat "HEAD^1" HEAD || true
+
+          git push origin "HEAD:${TARGET_BRANCH}"
+          echo "::notice::${TARGET_BRANCH} 已同步到 $ref ($up_sha)"
