@@ -105,9 +105,10 @@ jobs:
             fi
           fi
 
-          up_sha="$(git rev-parse FETCH_HEAD)"
+          up_sha="$(git rev-parse 'FETCH_HEAD^{commit}')"
           up_tree="$(git rev-parse 'FETCH_HEAD^{tree}')"
-          echo "upstream tree : $up_tree"
+          echo "upstream commit: $up_sha"
+          echo "upstream tree  : $up_tree"
 
           prev="$(git rev-parse -q --verify "refs/remotes/origin/${AOSP_BRANCH}" || true)"
 
