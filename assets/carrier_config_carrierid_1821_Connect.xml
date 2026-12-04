@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CarrierConfig for Connect (Carrier ID 1821) -->
+<carrier_config_list>
+    <carrier_config>
+        <!-- Enable data roaming by default -->
+        <boolean name="carrier_default_data_roaming_enabled_bool" value="true"/>
+
+        <!-- Enable IMS, VoLTE, and WFC by default -->
+        <boolean name="carrier_volte_available_bool" value="true"/>
+        <boolean name="carrier_volte_provisioned_bool" value="true"/>
+
+        <!-- Wi-Fi Calling (WFC) enablement -->
+        <boolean name="carrier_wfc_ims_available_bool" value="true"/>
+        <boolean name="carrier_default_wfc_ims_roaming_enabled_bool" value="true"/>
+        <boolean name="show_ims_registration_status_bool" value="true"/>
+
+        <!-- User-visible / editable toggles -->
+        <boolean name="editable_wfc_roaming_mode_bool" value="true"/>
+    </carrier_config>
+</carrier_config_list>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<carrier_config>
+    <string name="default_vm_number_string">+85262610990</string>
+    <string name="default_vm_number_roaming_string">+85262610990</string>
+    <boolean name="force_home_network_bool" value="true"/>
+</carrier_config>

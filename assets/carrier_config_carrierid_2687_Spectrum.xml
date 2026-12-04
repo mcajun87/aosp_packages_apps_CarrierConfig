@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<carrier_config>
+    <string-array name="carrier_certificate_string_array" num="2">
+        <item value="2FBD0E00759E4293AE10DBB1AF83250455EB532F296D090705A5EAE79009E48D:com.brighthouse.mybhn"/>
+        <item value="B09473061A2A8A197B97A3B3EFEE52E1919BA548CC26B785FB7E5F769A7333F0:com.spectrum.cm.headless"/>
+    </string-array>
+</carrier_config>

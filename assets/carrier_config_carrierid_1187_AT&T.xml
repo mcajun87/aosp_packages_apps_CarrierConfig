@@ -78,4 +78,16 @@
         <item value="8C960CA3CBF4A9DA851774F2DE072E57B1289A9CF7D6BDA4A6B386A42BC4FFB3:com.trustonic.telecoms.standard.dlc,com.trustonic.telecoms.standard.dpc"/>
         <item value="7413E2B365230E1BCB294D687C3B87EE5BC7E3F9:com.trustonic.telecoms.standard.dlc,com.trustonic.telecoms.standard.dpc"/>
     </string-array>
+    <boolean name="emergency_messaging_supported_bool" value="true" />
+    <boolean name="satellite_roaming_p2p_sms_supported_bool" value="true" />
+    <int name="satellite_data_support_mode_int" value="0" />
+    <int name="carrier_roaming_ntn_connect_type_int" value="0" />
+    <boolean name="satellite_entitlement_supported_bool" value="true" />
+    <string name="imsserviceentitlement.entitlement_server_url_string">https://aes.mnc280.mcc310.pub.3gppnetwork.org</string>
+    <pbundle_as_map name="carrier_supported_satellite_services_per_provider_bundle">
+        <int-array name="313210" num="2">
+            <item value="2"/>
+            <item value="3"/>
+        </int-array>
+    </pbundle_as_map>
 </carrier_config>

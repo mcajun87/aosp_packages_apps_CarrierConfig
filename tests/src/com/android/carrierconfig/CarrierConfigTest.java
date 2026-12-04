@@ -221,6 +221,8 @@ public class CarrierConfigTest {
                             switch (elementName) {
                                 case "int-array":
                                 case "string-array":
+                                case "boolean-array":
+                                case "long-array":
                                     // string-array and int-array require the 'num' attribute
                                     final String varNum = parser.getAttributeValue(null, "num");
                                     assertNotNull("No 'num' attribute in array: "
@@ -235,8 +237,7 @@ public class CarrierConfigTest {
                                     final String varName = parser.getAttributeValue(null, "name");
                                     assertNotNull("No 'name' attribute: "
                                             + parser.getPositionDescription(), varName);
-                                    if (!pathString.equals(
-                                          "/carrier_config/pbundle_as_map/int-array")) {
+                                    if (!pathString.contains("/pbundle_as_map/")) {
                                         assertTrue("Unknown variable: '" + varName
                                             + "' at " + parser.getPositionDescription(),
                                             varXmlNames.contains(varName));
@@ -280,12 +281,12 @@ public class CarrierConfigTest {
      */
     private void forEachConfigXml(ParserChecker checker) {
         AssetManager assetMgr = getAssets();
-        String mccmnc = null;
         try {
             String[] files = assetMgr.list("");
             assertNotNull("failed to list files", files);
             assertTrue("no files", files.length > 0);
             for (String fileName : files) {
+                String mccmnc = null;
                 try {
                     if (!fileName.startsWith("carrier_config_")) continue;
                     if (fileName.startsWith("carrier_config_mccmnc_")) {
@@ -306,7 +307,7 @@ public class CarrierConfigTest {
             // Check vendor.xml too
             try {
                 Resources res = getResources();
-                checker.check(res.getXml(R.xml.vendor), mccmnc);
+                checker.check(res.getXml(R.xml.vendor), null);
             } catch (Throwable e) {
                 throw new AssertionError("Problem in vendor.xml: " + e.getMessage(), e);
             }
@@ -339,7 +340,8 @@ public class CarrierConfigTest {
         Field[] fields = clazz.getDeclaredFields();
         HashSet<String> varXmlNames = new HashSet<>();
         for (Field f : fields) {
-            if (!f.getName().startsWith("KEY_")) continue;
+            if (!f.getName().startsWith("KEY_") && !f.getName().startsWith("IMSI_KEY_")
+                    && !f.getName().startsWith("ENABLE_EAP_")) continue;
             if (!Modifier.isStatic(f.getModifiers())) {
                 fail("non-static key in " + clazz.getName() + ":" + f.toString());
             }

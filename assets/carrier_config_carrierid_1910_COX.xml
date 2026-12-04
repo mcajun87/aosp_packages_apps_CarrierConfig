@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<carrier_config>
+    <boolean name="satellite_esos_supported_bool" value="true" />
+    <string name="satellite_nidd_apn_name_string">VZWNTN.LBO</string>
+    <boolean name="satellite_roaming_p2p_sms_supported_bool" value="true" />
+    <string name="satellite_display_name_string">Satellite</string>
+    <boolean name="satellite_entitlement_supported_bool" value="true" />
+    <boolean name="override_wfc_roaming_mode_while_using_ntn_bool" value="true" />
+    <boolean name="emergency_messaging_supported_bool" value="true" />
+    <boolean name="remove_satellite_plmn_in_manual_network_scan_bool" value="true" />
+    <int name="carrier_roaming_ntn_connect_type_int" value="1"/>
+    <int name="satellite_connection_hysteresis_sec_int" value="0"/>
+    <int name="satellite_roaming_esos_inactivity_timeout_sec_int" value="300"/>
+    <int name="carrier_roaming_ntn_emergency_call_to_satellite_handover_type_int" value="1"/>
+    <pbundle_as_map name="carrier_supported_satellite_services_per_provider_bundle">
+        <int-array name="90198" num="1">
+            <item value="3"/>
+        </int-array>
+    </pbundle_as_map>
+</carrier_config>

@@ -25,4 +25,35 @@
         <item value="302660"/>
         <item value="302780"/>
     </string-array>
+    <boolean name="satellite_entitlement_supported_bool" value="false" />
+    <boolean name="emergency_messaging_supported_bool" value="true" />
+    <boolean name="remove_satellite_plmn_in_manual_network_scan_bool" value="true" />
+    <int name="satellite_data_support_mode_int" value="1" />
+    <boolean name="satellite_ignore_data_roaming_setting_bool" value="true" />
+    <boolean name="override_wfc_roaming_mode_while_using_ntn_bool" value="true" />
+    <int-array name="carrier_roaming_satellite_default_services_int_array" num="3">
+        <item value="2" />
+        <item value="3" />
+        <item value="6" />
+    </int-array>
+    <pbundle_as_map name="carrier_supported_satellite_services_per_provider_bundle">
+        <int-array name="302723" num="3">
+            <item value="2" />
+            <item value="3" />
+            <item value="6" />
+        </int-array>
+        <int-array name="310210" num="1">
+            <item value="3" />
+        </int-array>
+        <int-array name="310830" num="3">
+            <item value="2" />
+            <item value="3" />
+            <item value="6" />
+        </int-array>
+        <int-array name="44055" num="3">
+            <item value="2" />
+            <item value="3" />
+            <item value="6" />
+        </int-array>
+    </pbundle_as_map>
 </carrier_config>

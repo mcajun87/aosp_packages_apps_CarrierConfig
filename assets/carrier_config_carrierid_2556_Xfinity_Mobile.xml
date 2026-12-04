@@ -156,7 +156,7 @@
         <item value="82"/>
         <item value="83"/>
     </int-array>
-    <string-array name="carrier_certificate_string_array" num="9">
+    <string-array name="carrier_certificate_string_array" num="10">
         <item value="953f5a4c22e7fd16adc3f12eb038682aad377fef9a18b9d12c1abea78911c749:com.xfinity.digitalhome"/>
         <item value="06aada946110e64414aebe3af34ae06baf239ef75c947149fb67263d8a2547c3:com.xfinity.digitalhome.debug"/>
         <item value="141E264EB08B576F6C32E49FD47A34300553A132EC5EB1DD58B354A0B15A5E40:com.xfinitymobile.cometcarrierservice"/>
@@ -166,6 +166,7 @@
         <item value="3557afac6c4a4951b6d669408dc35bf6dfb1b1536eeb465493f9d29ad166c91d:com.xfinity.mobile.spamfilter"/>
         <item value="3557afac6c4a4951b6d669408dc35bf6dfb1b1536eeb465493f9d29ad166c91d:com.xfinity.digitalhome"/>
         <item value="EA827BB79F9F4B30723A3988D1159624BA856EEAD7B330B819EE04AFE313A14D:com.pocketgeek.xfinity.android"/>
+        <item value="EC538B41E6A8A5A2F0CEF0F4B4F026AB9D176F969A2DEC0830E10AED63869E9D:com.pocketgeek.xfinity.android"/>
    </string-array>
     <int-array name="additional_nr_advanced_bands_int_array" num="2">
         <item value="48"/>
@@ -173,4 +174,21 @@
     </int-array>
     <!--The value is 0xFF03 -->
     <int name="nr_advanced_capable_pco_id_int" value="65283"/>
+    <boolean name="satellite_esos_supported_bool" value="true" />
+    <string name="satellite_nidd_apn_name_string">VZWNTN.LBO</string>
+    <boolean name="satellite_roaming_p2p_sms_supported_bool" value="true" />
+    <string name="satellite_display_name_string">Satellite</string>
+    <boolean name="satellite_entitlement_supported_bool" value="true" />
+    <boolean name="override_wfc_roaming_mode_while_using_ntn_bool" value="true" />
+    <boolean name="emergency_messaging_supported_bool" value="true" />
+    <boolean name="remove_satellite_plmn_in_manual_network_scan_bool" value="true" />
+    <int name="carrier_roaming_ntn_connect_type_int" value="1"/>
+    <int name="satellite_connection_hysteresis_sec_int" value="0"/>
+    <int name="satellite_roaming_esos_inactivity_timeout_sec_int" value="300"/>
+    <int name="carrier_roaming_ntn_emergency_call_to_satellite_handover_type_int" value="1"/>
+    <pbundle_as_map name="carrier_supported_satellite_services_per_provider_bundle">
+        <int-array name="90198" num="1">
+            <item value="3"/>
+        </int-array>
+    </pbundle_as_map>
 </carrier_config>

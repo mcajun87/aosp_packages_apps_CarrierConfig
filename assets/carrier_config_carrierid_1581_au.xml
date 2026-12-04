@@ -28,4 +28,20 @@
         <item value="440093"/>
         <item value="440094"/>
     </string-array>
+    <boolean name="satellite_entitlement_supported_bool" value="true" />
+    <string name="imsserviceentitlement.entitlement_server_url_string">https://ent-aap-device.kddi.com/DEGDROIDInterfaceTS43</string>
+    <string name="satellite_information_redirect_url_string">https://www.au.com/mobile/service/starlink-direct/</string>
+    <boolean name="emergency_messaging_supported_bool" value="false" />
+    <boolean name="satellite_ignore_data_roaming_setting_bool" value="true" />
+    <int-array name="carrier_roaming_satellite_default_services_int_array" num="2">
+        <item value="2" />
+        <item value="3" />
+    </int-array>
+    <pbundle_as_map name="carrier_supported_satellite_services_per_provider_bundle">
+        <int-array name="44055" num="2">
+            <item value="2" />
+            <item value="3" />
+        </int-array>
+    </pbundle_as_map>
+    <int name="emergency_call_to_satellite_t911_handover_timeout_millis_int" value="3600000" />
 </carrier_config>

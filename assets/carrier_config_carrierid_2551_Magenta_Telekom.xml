@@ -3,5 +3,8 @@
     <carrier_config>
         <boolean name="show_4g_for_lte_data_icon_bool" value="true" />
         <boolean name="display_hd_audio_property_bool" value="false" />
+        <string-array name="carrier_certificate_string_array" num="1">
+            <item value="D2CB8644879FEC7DD2556673ADAF8F68899A4F2A93EEE14AD9482247B16AD02F:de.telekom.smartcredentials.entitlements" />
+        </string-array>
     </carrier_config>
 </carrier_config_list>
