@@ -57,8 +57,8 @@ aosp:        ●─────────●───────────�
 
 1. 把 `.github/workflows/sync-upstream.yml` 放到仓库根的 `.github/workflows/` 下
    （里面的 `DEFAULT_AOSP_REF` 已经填成 `refs/tags/android-17.0.0_r1`）。
-2. 如果 manifest 用的是别的 revision，改 `DEFAULT_AOSP_REF`；`upstream_ref` 输入支持三种写法：
-   `refs/tags/android-17.0.0_r1`、`android-17.0.0_r1`、裸 SHA（googlesource 不一定允许按 SHA 取）。
+2. 如果 manifest 用的是别的 revision，改 `DEFAULT_AOSP_REF`；Actions 里 `upstream_ref` 是一个下拉框，
+   目前只有 `android-17.0.0_r1` / `_r2` / `_r3` 三项（Google 发了新 tag 就往 `options` 里加一行）。
 3. `Settings → Actions → General → Workflow permissions` 选 **Read and write**（workflow 里有
    `permissions: contents: write`，但仓库级策略要允许）。
 4. 手动跑一次 `Sync AOSP upstream`（`dry_run` 不勾）。因为 `main` 当前内容 == 上游 r1 的树，

@@ -14,9 +14,14 @@ on:
   workflow_dispatch:
     inputs:
       upstream_ref:
-        description: '要同步的 AOSP ref（与 d1x manifest 里该 project 的 revision 一致），如 refs/tags/android-17.0.0_r1'
-        required: false
-        default: ''
+        description: '选择要同步的 AOSP tag（必须与 d1x manifest 里该 project 的 revision 一致）'
+        type: choice
+        required: true
+        default: android-17.0.0_r2
+        options:
+          - android-17.0.0_r1
+          - android-17.0.0_r2
+          - android-17.0.0_r3
       dry_run:
         description: '只看上游改了什么，不改任何分支（dry run）'
         type: boolean
