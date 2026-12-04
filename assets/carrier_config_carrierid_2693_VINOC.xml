@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<carrier_config>
+    <string name="sim_country_iso_override_string">mx</string>
+    <boolean name="show_4g_for_lte_data_icon_bool" value="true" />
+    <boolean name="carrier_volte_available_bool" value="true" />
+    <boolean name="carrier_vt_available_bool" value="true" />
+    <boolean name="carrier_volte_provisioned_bool" value="true" />
+    <boolean name="carrier_supports_ss_over_ut_bool" value="true" />
+    <boolean name="carrier_allow_turnoff_ims_bool" value="false" />
+    <boolean name="show_ims_registration_status_bool" value="true" />
+    <boolean name="carrier_wfc_ims_available_bool" value="true" />
+    <boolean name="carrier_default_wfc_ims_enabled_bool" value="true" />
+    <boolean name="carrier_default_wfc_ims_roaming_enabled_bool" value="true" />
+    <boolean name="show_wifi_calling_icon_in_status_bar_bool" value="true" />
+    <string name="iwlan.epdg_static_address_string">epdg.n3t.mx</string>
+    <string name="iwlan.epdg_static_address_roaming_string">epdg.n3t.mx</string>
+    <int name="carrier_ussd_method_int" value="3" />
+    <boolean name="allow_adding_apns_bool" value="false" />
+    <boolean name="carrier_default_data_roaming_enabled_bool" value="true" />
+    <boolean name="allow_hold_call_during_emergency_bool" value="false"/>
+    <string-array name="carrier_certificate_string_array" num="3">
+        <item value="2d95595b51be0449245174d8efc5d292406ebaf9e263e340bfb857a679c0721f:com.ilinaia.mi" />
+        <item value="36243cb23135597d5f828a1cc698c84f2583a8de9463689c1155b21da9f1811e:co.n3tmobile.mi" />
+        <item value="4b5150dcc30cfcf603c513c9288b0a058887c7858c61ba27ca25456f03f50d7a:com.vinoc.mobile" />
+    </string-array>
+</carrier_config>

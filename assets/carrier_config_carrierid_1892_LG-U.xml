@@ -41,7 +41,7 @@
         <item value="NR_NSA_MMWAVE:563200,614400"/>
         <item value="NR_SA:563200,61440"/>
     </string-array>
-    <string-array name="carrier_certificate_string_array" num="9">
+    <string-array name="carrier_certificate_string_array" num="10">
         <item value="2e8478b7b90411ad9075a182725b9a37857440a170fefa8853ee945d0a88170c:com.lguplus.mobile.cs"/>
         <item value="6a26b25d1fa974aed6f81ed30a55a72d51e20f6905decbf01e84ecce5fb96454:com.uplus.onphone"/>
         <item value="0f18fddfc990b285798f3bee5710cc5cde9ffd913fd6942f296c4656c7065d8c:com.lguplus.smartotp"/>
@@ -51,5 +51,6 @@
         <item value="ac3a4e7afeddde9550922ed6e3af343a3fe99a0e5f5a80902354052341ceaef4:com.lguplus.smartplant"/>
         <item value="606c79a42e1fcb54b1f0abed3602d4aa7b6823ba9909e0df17edce0bcba7b35f:com.lguplus.tsmproxy"/>
         <item value="4b0170b8c2924f85c9cebc6230e7eca39d4d8f86cfc443f2f25b93558aabf4df:com.lguplus.homeiot"/>
+        <item value="78cc8f145957291408bbfaec1c94ef1e761ac4a84b960def2983b0818d5d05f0:com.lguplus.aicallagent"/>
     </string-array>
 </carrier_config>
